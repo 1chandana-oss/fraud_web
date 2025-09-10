@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Fraud Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Fraud Detection Web App</h2>
+
+    <form method="POST">
+        {% for feature in feature_names %}
+            <label for="{{ feature }}">{{ feature }}</label>
+            <input type="number" step="any" name="{{ feature }}" id="{{ feature }}" required>
+            <br><br>
+        {% endfor %}
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction is not none %}
+        <h3>Prediction: {{ 'Fraud' if prediction == 1 else 'Not Fraud' }}</h3>
+        <p>Probability: {{ "%.2f" | format(proba * 100) }}%</p>
+    {% endif %}
+</body>
+</html>
