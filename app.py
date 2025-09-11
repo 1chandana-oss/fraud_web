@@ -10,16 +10,16 @@ DATA_DIR.mkdir(exist_ok=True)
 
 CSV_FILE = DATA_DIR / "creditcard.csv"
 
-if not CSV_FILE.exists():
-    print("Downloading dataset from Kaggle...")
-    subprocess.run([
-        "kaggle", "datasets", "download",
-        "-d", "data/creditcard.csv", 
-        "-p", str(DATA_DIR),
-        "--unzip"
-    ])
-else:
-    print("Dataset already exists, skipping download.")
+# if not CSV_FILE.exists():
+#     print("Downloading dataset from Kaggle...")
+#     subprocess.run([
+#         "kaggle", "datasets", "download",
+#         "-d", "data/creditcard.csv", 
+#         "-p", str(DATA_DIR),
+#         "--unzip"
+#     ])
+# else:
+#     print("Dataset already exists, skipping download.")
 
 BASE_DIR = Path(__file__).resolve().parent 
 MODELS_DIR = BASE_DIR / "models"
